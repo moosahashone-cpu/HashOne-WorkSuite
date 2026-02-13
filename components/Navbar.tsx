@@ -94,7 +94,8 @@ export function Navbar({ variant = 'landing', className = '', userName }: Navbar
 
               {/* Authenticated User */}
               {isAuthenticated && (
-                <div className="flex items-center gap-4" ref={profileRef}>
+                // Make this container relative so the dropdown positions correctly under the Settings button
+                <div className="relative flex items-center gap-4" ref={profileRef}>
                   <button
                     onClick={() => setIsProfileOpen(!isProfileOpen)}
                     className="flex items-center gap-3 px-4 py-2 rounded-lg border border-border hover:bg-secondary transition"
@@ -107,7 +108,7 @@ export function Navbar({ variant = 'landing', className = '', userName }: Navbar
                   </button>
 
                   {isProfileOpen && (
-                    <div className="absolute right-0 mt-2 w-48 bg-card rounded-lg border border-border shadow-lg z-50">
+                    <div className="absolute right-0 mt-40 w-48 bg-card rounded-lg border border-border shadow-lg z-50">
                       <div className="px-4 py-3 border-b border-border">
                         <p className="text-sm font-medium text-foreground">{userName || 'User'}</p>
                         <p className="text-xs text-muted-foreground">
