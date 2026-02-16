@@ -29,7 +29,7 @@ export function HomeFeatures() {
               key={index}
               className="p-6 rounded-lg border border-border hover:border-accent hover:shadow-lg transition"
             >
-              <div className="w-12 h-12 bg-secondary rounded-lg flex items-center justify-center text-accent mb-4">
+              <div className="w-12 h-12 bg-secondary rounded-lg flex items-center justify-center text-accent-solid mb-4">
                 {featureIconMap[feature.icon]}
               </div>
               <h3 className="text-lg font-semibold text-foreground mb-2">{feature.title}</h3>

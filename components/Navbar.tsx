@@ -68,7 +68,7 @@ export function Navbar({ variant = 'landing', className = '', userName }: Navbar
                 </Link>
                 <button
                   onClick={handleCreateCompanyClick}
-                  className="text-foreground hover:text-primary transition"
+                  className="text-foreground hover:text-primary cursor-pointer transition"
                 >
                   Create Company
                 </button>
