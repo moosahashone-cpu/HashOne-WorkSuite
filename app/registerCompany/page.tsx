@@ -3,7 +3,7 @@
 import { useState, useEffect, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { Navbar } from '@/components/navbar'
-import { Footer } from '@/components/footer'
+import { Footer } from '@/components/Footer'
 import { HomePricing } from '@/components/home/HomePricing'
 import { toast } from '@/hooks/use-toast'
 

@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { Navbar } from '@/components/navbar'
-import { Footer } from '@/components/footer'
+import { Footer } from '@/components/Footer'
 import { HomeHero } from '@/components/home/HomeHero'
 import { HomeFeatures } from '@/components/home/HomeFeatures'
 import { HomePricing } from '@/components/home/HomePricing'

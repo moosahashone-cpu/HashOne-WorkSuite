@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { Navbar } from '@/components/navbar'
-import { Footer } from '@/components/footer'
+import { Footer } from '@/components/Footer'
 import { Eye, EyeOff } from 'lucide-react'
 
 export default function LoginPage() {
