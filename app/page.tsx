@@ -8,7 +8,6 @@ import { HomeHero } from '@/components/home/HomeHero'
 import { HomeFeatures } from '@/components/home/HomeFeatures'
 import { HomePricing } from '@/components/home/HomePricing'
 
-
 export default function Home() {
   const [userName, setUserName] = useState<string | undefined>(undefined)
 
