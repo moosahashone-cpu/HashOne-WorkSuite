@@ -1,7 +1,7 @@
 'use client'
 
-import { useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { useState, useEffect, Suspense } from 'react'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
 import { HomePricing } from '@/components/home/HomePricing'
@@ -9,9 +9,20 @@ import { toast } from '@/hooks/use-toast'
 
 type Step = 1 | 2 | 3
 
-export default function RegisterCompanyPage() {
+function RegisterCompanyContent() {
   const router = useRouter()
+  const searchParams = useSearchParams()
   const [step, setStep] = useState<Step>(1)
+
+  // Set step based on URL query parameter on mount
+  useEffect(() => {
+    const formParam = searchParams.get('form')
+    if (formParam === '1' || formParam === '2' || formParam === '3') {
+      setStep(parseInt(formParam) as Step)
+    } else {
+      setStep(1)
+    }
+  }, [searchParams])
 
   const [companyForm, setCompanyForm] = useState({
     companyName: '',
@@ -73,7 +84,7 @@ export default function RegisterCompanyPage() {
     e.preventDefault()
     if (validateCompanyStep()) {
       // In production, send this data securely to your backend before moving on.
-      setStep(2)
+      router.push('/registerCompany?form=2')
     }
   }
 
@@ -272,14 +283,14 @@ export default function RegisterCompanyPage() {
               <div className="mt-8 flex justify-end gap-4">
                 <button
                   type="button"
-                  onClick={() => setStep(1)}
+                  onClick={() => router.push('/registerCompany?form=1')}
                   className="px-4 py-2 rounded-lg border border-border text-sm text-foreground hover:bg-secondary transition"
                 >
                   Back
                 </button>
                 <button
                   type="button"
-                  onClick={() => setStep(3)}
+                  onClick={() => router.push('/registerCompany?form=3')}
                   className="px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition"
                 >
                   Continue to Payment
@@ -387,7 +398,7 @@ export default function RegisterCompanyPage() {
                 <div className="mt-6 flex justify-end gap-4">
                   <button
                     type="button"
-                    onClick={() => setStep(2)}
+                    onClick={() => router.push('/registerCompany?form=2')}
                     className="px-4 py-2 rounded-lg border border-border text-sm text-foreground hover:bg-secondary transition"
                   >
                     Back
@@ -407,6 +418,14 @@ export default function RegisterCompanyPage() {
 
       <Footer variant="minimal" />
     </div>
+  )
+}
+
+export default function RegisterCompanyPage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <RegisterCompanyContent />
+    </Suspense>
   )
 }
 
